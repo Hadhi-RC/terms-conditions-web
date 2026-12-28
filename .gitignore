@@ -1,5 +1,11 @@
 node_modules
 
+/.agents
+/.claude
+AGENTS.md
+CLAUDE.md
+MEMORY.md
+
 # Output
 .output
 .vercel

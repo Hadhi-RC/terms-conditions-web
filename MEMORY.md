@@ -1,0 +1,2 @@
+- Read MEMORY.md before starting any task.
+- At the end of a task, suggest updates to MEMORY.md and wait for my approval.

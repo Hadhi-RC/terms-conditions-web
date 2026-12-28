@@ -1,54 +1,27 @@
-# sv
+# Terms and Conditions Web App
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit web application for managing legal agreements, viewing public agreement pages, and reviewing acceptance records and audit logs.
 
-## Creating a project
+## Stack
+SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS v4, Zod, Vitest, Playwright, Docker
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Setup
+1. `pnpm install`
+2. Copy `.env.example` to `.env` and fill in valid values:
+   - `APP_ENV` (`local`, `dev`, or `uat`)
+   - `API_URL` (valid `http://` or `https://` URL of the Terms API)
+3. `pnpm run dev`
 
-```sh
-# create a new project
-npx sv create my-app
-```
+The app fails fast at startup (in both `pnpm run dev` and `node build`) if `APP_ENV` or `API_URL` is missing or invalid. `pnpm run build` succeeds without env values set.
 
-To recreate this project with the same configuration:
+## Docker
+1. Create `.env.docker` with `APP_ENV`, `API_URL`, `PORT=3000`, and `HOST=0.0.0.0`
+2. `docker compose up --build` (serves on `http://localhost:5173` by default; override with `WEB_PORT`)
 
-```sh
-# recreate this project
-pnpm dlx sv@1.12.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" playwright="demo:yes" tailwindcss="plugins:none" sveltekit-adapter="adapter:node" --install pnpm .
-```
+## Checks
+- `pnpm run build`
+- `pnpm run lint`
+- `pnpm run test`
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+## Docs
+See `docs/solution.md` for scope and design.

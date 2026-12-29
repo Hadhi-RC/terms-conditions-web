@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Badge, Card, PageHeader } from '#lib/components/ui/index.js';
+	import { Card, PageHeader } from '#lib/components/ui/index.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

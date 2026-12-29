@@ -115,6 +115,12 @@
 
 			<div class="flex items-center justify-between gap-2 text-[11.5px] text-[#8a98b5]">
 				<span class="truncate">{data.user.role}</span>
+				<a
+					href="/change-password"
+					class="shrink-0 transition-colors hover:text-white"
+				>
+					Change password
+				</a>
 			</div>
 
 			<form method="POST" action="/logout">

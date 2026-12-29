@@ -3,4 +3,4 @@ services:
     build: .
     env_file: .env.docker
     ports:
-      - "${WEB_PORT:-5173}:3000"
+      - '${WEB_PORT:-5173}:3000'

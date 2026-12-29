@@ -42,9 +42,6 @@
 	title="Dashboard"
 	subtitle="Welcome back, {data.user.name}. Overview of your Terms & Conditions portal."
 >
-	{#snippet actions()}
-		<Badge variant="blue">{data.user.role}</Badge>
-	{/snippet}
 </PageHeader>
 
 <div class="grid gap-4 px-6 pt-5 pb-12">

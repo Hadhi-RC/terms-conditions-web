@@ -116,51 +116,75 @@
 									{tenant.isActive ? 'Active' : 'Inactive'}
 								</Badge>
 							</td><td class="px-4 py-3.5">
-								<div class="flex justify-end gap-2">
-									<button
-										type="button"
-										onclick={() =>
-											(window.location.href =
-												resolve('/(admin)/organizations') + '/' + encodeURIComponent(tenant.id))}
-										class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-[#f5f7fa]"
-									>
-										View details
-									</button>
-									<button
-										type="button"
-										onclick={() =>
-											(window.location.href =
-												resolve('/(admin)/organizations') +
-												'/' +
-												encodeURIComponent(tenant.id) +
-												'/edit')}
-										class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-[#f5f7fa]"
-									>
-										Edit
-									</button>
-									{#if tenant.isActive}
-										<Button
-											type="button"
-											variant="danger"
-											size="sm"
-											onclick={() => (pendingDeactivation = tenant)}
+								<div class="flex justify-end">
+									<details class="relative">
+										<summary
+											class="grid h-8 w-8 cursor-pointer list-none place-items-center rounded-md border border-input-border bg-white text-muted hover:bg-[#f5f7fa] focus-visible:outline-2 focus-visible:outline-brand-light"
+											aria-label="Organization actions"
 										>
-											Deactivate
-										</Button>
-									{:else}<form method="POST" action="?/toggle" {@attach enhance()}>
-											<input type="hidden" name="id" value={tenant.id} /><input
-												type="hidden"
-												name="isActive"
-												value={String(tenant.isActive)}
-											/><Button
-												type="submit"
-												variant={tenant.isActive ? 'danger' : 'secondary'}
-												size="sm"
+											<svg
+												viewBox="0 0 24 24"
+												class="h-4 w-4"
+												fill="currentColor"
+												aria-hidden="true"
 											>
-												Activate
-											</Button>
-										</form>
-									{/if}
+												<circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle
+													cx="19"
+													cy="12"
+													r="1.5"
+												/>
+											</svg>
+										</summary>
+										<div
+											class="absolute right-0 z-10 mt-1 w-36 rounded-md border border-line bg-white p-1 shadow-lg"
+										>
+											<button
+												type="button"
+												class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+												onclick={() =>
+													(window.location.href =
+														resolve('/(admin)/organizations') +
+														'/' +
+														encodeURIComponent(tenant.id))}
+											>
+												View details
+											</button>
+											<button
+												type="button"
+												class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+												onclick={() =>
+													(window.location.href =
+														resolve('/(admin)/organizations') +
+														'/' +
+														encodeURIComponent(tenant.id) +
+														'/edit')}
+											>
+												Edit
+											</button>
+											{#if tenant.isActive}
+												<button
+													type="button"
+													class="block w-full rounded px-3 py-2 text-left text-[12px] text-danger hover:bg-danger-bg"
+													onclick={() => (pendingDeactivation = tenant)}
+												>
+													Deactivate
+												</button>
+											{:else}
+												<form method="POST" action="?/toggle" {@attach enhance()}>
+													<input type="hidden" name="id" value={tenant.id} /><input
+														type="hidden"
+														name="isActive"
+														value="false"
+													/><button
+														type="submit"
+														class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+													>
+														Activate
+													</button>
+												</form>
+											{/if}
+										</div>
+									</details>
 								</div>
 							</td>
 						</tr>
@@ -232,51 +256,68 @@
 							<div class="mt-0.5 text-ink">{formatDate(tenant.createdAt)}</div>
 						</div>
 					</div>
-					<div class="flex gap-2">
-						<button
-							type="button"
-							onclick={() =>
-								(window.location.href =
-									resolve('/(admin)/organizations') + '/' + encodeURIComponent(tenant.id))}
-							class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink"
-						>
-							View details
-						</button>
-						<button
-							type="button"
-							onclick={() =>
-								(window.location.href =
-									resolve('/(admin)/organizations') +
-									'/' +
-									encodeURIComponent(tenant.id) +
-									'/edit')}
-							class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink"
-						>
-							Edit
-						</button>
-						{#if tenant.isActive}
-							<Button
-								type="button"
-								variant="danger"
-								size="sm"
-								onclick={() => (pendingDeactivation = tenant)}
+					<div class="flex justify-end">
+						<details class="relative">
+							<summary
+								class="grid h-8 w-8 cursor-pointer list-none place-items-center rounded-md border border-input-border bg-white text-muted hover:bg-[#f5f7fa] focus-visible:outline-2 focus-visible:outline-brand-light"
+								aria-label="Organization actions"
 							>
-								Deactivate
-							</Button>
-						{:else}<form method="POST" action="?/toggle" {@attach enhance()}>
-								<input type="hidden" name="id" value={tenant.id} /><input
-									type="hidden"
-									name="isActive"
-									value={String(tenant.isActive)}
-								/><Button
-									type="submit"
-									variant={tenant.isActive ? 'danger' : 'secondary'}
-									size="sm"
+								<svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+									<circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle
+										cx="19"
+										cy="12"
+										r="1.5"
+									/>
+								</svg>
+							</summary>
+							<div
+								class="absolute right-0 z-10 mt-1 w-36 rounded-md border border-line bg-white p-1 shadow-lg"
+							>
+								<button
+									type="button"
+									class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+									onclick={() =>
+										(window.location.href =
+											resolve('/(admin)/organizations') + '/' + encodeURIComponent(tenant.id))}
 								>
-									Activate
-								</Button>
-							</form>
-						{/if}
+									View details
+								</button>
+								<button
+									type="button"
+									class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+									onclick={() =>
+										(window.location.href =
+											resolve('/(admin)/organizations') +
+											'/' +
+											encodeURIComponent(tenant.id) +
+											'/edit')}
+								>
+									Edit
+								</button>
+								{#if tenant.isActive}
+									<button
+										type="button"
+										class="block w-full rounded px-3 py-2 text-left text-[12px] text-danger hover:bg-danger-bg"
+										onclick={() => (pendingDeactivation = tenant)}
+									>
+										Deactivate
+									</button>
+								{:else}
+									<form method="POST" action="?/toggle" {@attach enhance()}>
+										<input type="hidden" name="id" value={tenant.id} /><input
+											type="hidden"
+											name="isActive"
+											value="false"
+										/><button
+											type="submit"
+											class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
+										>
+											Activate
+										</button>
+									</form>
+								{/if}
+							</div>
+						</details>
 					</div>
 				</article>
 			{:else}

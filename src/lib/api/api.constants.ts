@@ -14,4 +14,10 @@ export const TENANT_API_PATHS = {
 	BY_ID: (id: string) => `${API_PREFIX}/tenants/${encodeURIComponent(id)}`
 } as const;
 
+export const USER_API_PATHS = {
+	LIST: `${API_PREFIX}/users`,
+	CREATE: `${API_PREFIX}/users`,
+	RESEND_INVITE: (id: number) => `${API_PREFIX}/users/${id}/resend-invite`
+} as const;
+
 export const DEFAULT_API_ERROR_MESSAGE = 'Something went wrong. Please try again.';

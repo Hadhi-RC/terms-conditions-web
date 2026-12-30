@@ -17,6 +17,7 @@ export const TENANT_API_PATHS = {
 export const USER_API_PATHS = {
 	LIST: `${API_PREFIX}/users`,
 	CREATE: `${API_PREFIX}/users`,
+	BY_ID: (id: number) => `${API_PREFIX}/users/${id}`,
 	RESEND_INVITE: (id: number) => `${API_PREFIX}/users/${id}/resend-invite`
 } as const;
 

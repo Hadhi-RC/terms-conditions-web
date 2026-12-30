@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { Alert, Badge, Button, Card, PageHeader } from '#lib/components/ui/index.js';
 	import type { PageProps } from './$types';
@@ -35,6 +36,9 @@
 		};
 		for (const [key, value] of Object.entries(values)) if (value) params.set(key, value);
 		return resolve(`/(admin)/users?${params}`);
+	}
+	function applyFilter(overrides: Record<string, string>) {
+		void goto(filterUrl(overrides));
 	}
 </script>
 
@@ -75,7 +79,7 @@
 		<select
 			aria-label="Filter by role"
 			value={data.role}
-			onchange={(event) => (window.location.href = filterUrl({ role: event.currentTarget.value }))}
+			onchange={(event) => applyFilter({ role: event.currentTarget.value })}
 			class="min-h-[38px] rounded-md border border-input-border bg-white px-3 text-[13px]"
 		>
 			<option value="">All roles</option><option>Super Admin</option><option>
@@ -86,8 +90,7 @@
 		</select><select
 			aria-label="Filter by status"
 			value={data.status}
-			onchange={(event) =>
-				(window.location.href = filterUrl({ status: event.currentTarget.value }))}
+			onchange={(event) => applyFilter({ status: event.currentTarget.value })}
 			class="min-h-[38px] rounded-md border border-input-border bg-white px-3 text-[13px]"
 		>
 			<option value="">All statuses</option><option value="INVITED">Invited</option><option
@@ -98,8 +101,7 @@
 		</select><select
 			aria-label="Filter by organization"
 			value={data.tenantId}
-			onchange={(event) =>
-				(window.location.href = filterUrl({ tenantId: event.currentTarget.value }))}
+			onchange={(event) => applyFilter({ tenantId: event.currentTarget.value })}
 			class="min-h-[38px] rounded-md border border-input-border bg-white px-3 text-[13px]"
 		>
 			<option value="">All organizations</option>{#each data.organizations as organization}<option
@@ -190,7 +192,7 @@
 												onclick={() => (pendingAction = { type: 'resend', user })}
 											>
 												Resend invite
-												</button>{/if}{#if user.status === 'INACTIVE'}<button
+											</button>{/if}{#if user.status === 'INACTIVE'}<button
 												type="button"
 												class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
 												onclick={() => (pendingAction = { type: 'deactivate', user })}

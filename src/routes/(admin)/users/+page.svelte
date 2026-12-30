@@ -94,7 +94,7 @@
 				value="ACTIVE"
 			>
 				Active
-			</option><option value="DISABLED">Disabled</option>
+			</option><option value="INACTIVE">Inactive</option>
 		</select><select
 			aria-label="Filter by organization"
 			value={data.tenantId}
@@ -190,7 +190,7 @@
 												onclick={() => (pendingAction = { type: 'resend', user })}
 											>
 												Resend invite
-											</button>{/if}{#if user.status === 'DISABLED'}<button
+												</button>{/if}{#if user.status === 'INACTIVE'}<button
 												type="button"
 												class="block w-full rounded px-3 py-2 text-left text-[12px] text-ink hover:bg-[#f5f7fa]"
 												onclick={() => (pendingAction = { type: 'deactivate', user })}
@@ -282,14 +282,14 @@
 			<h2 id="user-action-title" class="text-[17px] font-semibold text-ink">
 				{pendingAction.type === 'resend'
 					? 'Resend invitation?'
-					: pendingAction.user.status === 'DISABLED'
+					: pendingAction.user.status === 'INACTIVE'
 						? 'Activate user?'
 						: 'Deactivate user?'}
 			</h2>
 			<p class="mt-2 text-[13px] leading-relaxed text-muted">
 				{pendingAction.type === 'resend'
 					? `A new temporary password will be sent to ${pendingAction.user.email}.`
-					: pendingAction.user.status === 'DISABLED'
+					: pendingAction.user.status === 'INACTIVE'
 						? `Allow ${pendingAction.user.name} to sign in again?`
 						: `Deactivate ${pendingAction.user.name}? They will no longer be able to sign in.`}
 			</p>
@@ -322,12 +322,12 @@
 						<input type="hidden" name="id" value={pendingAction.user.id} /><input
 							type="hidden"
 							name="status"
-							value={pendingAction.user.status === 'DISABLED' ? 'ACTIVE' : 'DISABLED'}
+							value={pendingAction.user.status === 'INACTIVE' ? 'ACTIVE' : 'INACTIVE'}
 						/><Button
 							type="submit"
-							variant={pendingAction.user.status === 'DISABLED' ? 'primary' : 'danger'}
+							variant={pendingAction.user.status === 'INACTIVE' ? 'primary' : 'danger'}
 						>
-							{pendingAction.user.status === 'DISABLED' ? 'Activate user' : 'Deactivate user'}
+							{pendingAction.user.status === 'INACTIVE' ? 'Activate user' : 'Deactivate user'}
 						</Button>
 					</form>{/if}
 			</div>

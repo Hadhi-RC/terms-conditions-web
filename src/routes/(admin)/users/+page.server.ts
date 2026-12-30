@@ -8,7 +8,7 @@ export interface ManagedUser {
 	name: string;
 	email: string;
 	role: string;
-	status: 'INVITED' | 'ACTIVE' | 'DISABLED' | string;
+	status: 'INVITED' | 'ACTIVE' | 'INACTIVE' | string;
 	tenantIds: string[];
 	organizations: Array<{ id: string; name: string }>;
 	createdAt?: string;
@@ -82,7 +82,7 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		const id = Number(formData.get('id'));
 		const status = formData.get('status');
-		if (!Number.isInteger(id) || (status !== 'ACTIVE' && status !== 'DISABLED')) {
+		if (!Number.isInteger(id) || (status !== 'ACTIVE' && status !== 'INACTIVE')) {
 			return fail(400, { error: 'Invalid user status update.' });
 		}
 		const result = await apiRequest(USER_API_PATHS.BY_ID(id), {

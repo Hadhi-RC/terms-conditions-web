@@ -1,13 +1,14 @@
 <script lang="ts">
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
-	interface Props extends HTMLInputAttributes {
+	interface Props extends Omit<HTMLInputAttributes, 'value'> {
 		id: string;
 		label: string;
 		hint?: string;
+		value?: string;
 	}
 
-	let { id, label, hint, class: className = '', ...rest }: Props = $props();
+	let { id, label, hint, value = $bindable(), class: className = '', ...rest }: Props = $props();
 </script>
 
 <div>
@@ -16,6 +17,7 @@
 	</label>
 	<input
 		{id}
+		bind:value
 		class="min-h-[38px] w-full rounded-md border border-input-border bg-white px-3 py-2 text-[14px] focus:outline-2 focus:outline-offset-1 focus:outline-brand-light {className}"
 		{...rest}
 	/>

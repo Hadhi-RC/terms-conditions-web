@@ -8,4 +8,10 @@ export const AUTH_API_PATHS = {
 	ME: `${API_PREFIX}/auth/me`
 } as const;
 
+export const TENANT_API_PATHS = {
+	LIST: `${API_PREFIX}/tenants`,
+	CREATE: `${API_PREFIX}/tenants`,
+	BY_ID: (id: string) => `${API_PREFIX}/tenants/${encodeURIComponent(id)}`
+} as const;
+
 export const DEFAULT_API_ERROR_MESSAGE = 'Something went wrong. Please try again.';

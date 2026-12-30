@@ -2,11 +2,22 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import BrandMark from '#lib/components/BrandMark.svelte';
-	import { LEGAL_NAV_ITEMS, PLATFORM_NAV_ITEMS } from '#lib/components/nav.constants.js';
+	import {
+		canAccessNav,
+		LEGAL_NAV_ITEMS,
+		PLATFORM_NAV_ITEMS
+	} from '#lib/components/nav.constants.js';
 	import { Button } from '#lib/components/ui/index.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+	let sidebarOpen = $state(false);
+	const visiblePlatformItems = $derived(
+		PLATFORM_NAV_ITEMS.filter((item) => canAccessNav(data.user.role, item))
+	);
+	const visibleLegalItems = $derived(
+		LEGAL_NAV_ITEMS.filter((item) => canAccessNav(data.user.role, item))
+	);
 
 	const initials = $derived(
 		data.user.name
@@ -21,12 +32,23 @@
 		const pathname = page.url.pathname;
 		return pathname === href || pathname.startsWith(`${href}/`);
 	}
+
+	function closeSidebar() {
+		sidebarOpen = false;
+	}
 </script>
 
 <div class="grid min-h-screen grid-cols-1 lg:grid-cols-[244px_minmax(0,1fr)]">
+	{#if sidebarOpen}<button
+			class="fixed inset-0 z-30 bg-navy/45 lg:hidden"
+			aria-label="Close navigation"
+			onclick={closeSidebar}
+		></button>{/if}
 	<aside
 		aria-label="Main navigation"
-		class="sticky top-0 flex flex-col overflow-y-auto bg-navy text-[#c3cde0] lg:h-screen"
+		class="fixed inset-y-0 left-0 z-40 flex w-[244px] {sidebarOpen
+			? 'translate-x-0'
+			: '-translate-x-full'} flex-col overflow-y-auto bg-navy text-[#c3cde0] transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
 	>
 		<a
 			href={resolve('/(admin)/dashboard')}
@@ -42,9 +64,10 @@
 			>
 				PLATFORM
 			</div>
-			{#each PLATFORM_NAV_ITEMS as item (item.href)}
+			{#each visiblePlatformItems as item (item.href)}
 				<a
 					href={resolve(item.route)}
+					onclick={closeSidebar}
 					class="flex items-center gap-2.5 border-l-[3px] px-[18px] py-2 text-[13.5px] transition-colors {isActive(
 						item.href
 					)
@@ -72,9 +95,10 @@
 			<div class="px-[18px] pt-4 pb-1.5 text-[11px] font-semibold tracking-[0.05em] text-[#7c8aa8]">
 				LEGAL &amp; AGREEMENTS
 			</div>
-			{#each LEGAL_NAV_ITEMS as item (item.href)}
+			{#each visibleLegalItems as item (item.href)}
 				<a
 					href={resolve(item.route)}
+					onclick={closeSidebar}
 					class="flex items-center gap-2.5 border-l-[3px] px-[18px] py-2 text-[13.5px] transition-colors {isActive(
 						item.href
 					)
@@ -115,10 +139,7 @@
 
 			<div class="flex items-center justify-between gap-2 text-[11.5px] text-[#8a98b5]">
 				<span class="truncate">{data.user.role}</span>
-				<a
-					href="/change-password"
-					class="shrink-0 transition-colors hover:text-white"
-				>
+				<a href="/change-password" class="shrink-0 transition-colors hover:text-white">
 					Change password
 				</a>
 			</div>
@@ -130,6 +151,29 @@
 	</aside>
 
 	<main class="flex min-w-0 flex-col bg-canvas">
+		<header
+			class="sticky top-0 z-20 flex min-h-14 items-center gap-3 border-b border-line bg-white px-4 lg:hidden"
+		>
+			<button
+				type="button"
+				aria-label="Open navigation"
+				aria-expanded={sidebarOpen}
+				class="grid h-9 w-9 place-items-center rounded-md border border-input-border text-ink hover:bg-[#f5f7fa]"
+				onclick={() => (sidebarOpen = true)}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="h-5 w-5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+				>
+					<path d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+			</button>
+			<span class="text-[14px] font-semibold text-ink">Provenance Admin</span>
+		</header>
 		{@render children()}
 	</main>
 </div>

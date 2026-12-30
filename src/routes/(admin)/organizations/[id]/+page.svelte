@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { Alert, Badge, Button, Card } from '#lib/components/ui/index.js';
 	import type { PageProps } from './$types';
+	import type { OrganizationUser } from './+page.server';
 	let { data, form }: PageProps = $props();
 	let showInvite = $state(false);
+	let pendingResendUser = $state<OrganizationUser | null>(null);
 
 	function formatDate(value?: string) {
 		if (!value) return '-';
@@ -172,14 +175,13 @@
 									</td><td class="px-3 py-3 text-muted">{formatDate(user.createdAt)}</td><td
 										class="px-3 py-3 text-right"
 									>
-										{#if user.status === 'INVITED'}<form method="POST" action="?/resendInvite">
-												<input type="hidden" name="userId" value={user.id} /><button
-													type="submit"
-													class="text-[12px] font-medium text-brand-blue hover:text-ink"
-												>
-													Resend invite
-												</button>
-											</form>{:else}<span class="text-muted">-</span>{/if}
+										{#if user.status === 'INVITED'}<button
+												type="button"
+												class="text-[12px] font-medium text-brand-blue hover:text-ink"
+												onclick={() => (pendingResendUser = user)}
+											>
+												Resend invite
+											</button>{:else}<span class="text-muted">-</span>{/if}
 									</td>
 								</tr>{:else}<tr>
 									<td colspan="5" class="px-3 py-8 text-center text-muted">
@@ -194,24 +196,45 @@
 		<Card class="h-fit p-5">
 			<h2 class="text-[15px] font-semibold text-ink">Settings</h2>
 			<div class="mt-4 divide-y divide-line text-[13px]">
-				<div class="flex items-center justify-between gap-3 py-3 first:pt-0">
-					<span class="text-muted">Status</span><Badge
-						variant={data.tenant.isActive ? 'ok' : 'neutral'}
-					>
-						{data.tenant.isActive ? 'Active' : 'Inactive'}
-					</Badge>
-				</div>
-				<div class="flex items-center justify-between gap-3 py-3">
-					<span class="text-muted">Account ID</span><span class="font-mono text-[11px] text-ink">
-						{data.tenant.accountId}
-					</span>
-				</div>
-				<div class="flex items-center justify-between gap-3 py-3">
-					<span class="text-muted">Last updated</span><span class="text-ink">
-						{formatDate(data.tenant.updatedAt)}
-					</span>
-				</div>
 			</div>
 		</Card>
+	</div>
+{/if}
+
+{#if pendingResendUser}
+	<div class="fixed inset-0 z-50 grid place-items-center bg-navy/45 px-4" role="presentation">
+		<div
+			class="w-full max-w-md rounded-lg border border-line bg-white p-5 shadow-xl"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="resend-invite-title"
+		>
+			<h2 id="resend-invite-title" class="text-[17px] font-semibold text-ink">
+				Resend invitation?
+			</h2>
+			<p class="mt-2 text-[13px] leading-relaxed text-muted">
+				A new temporary password will be generated and sent to <span class="font-medium text-ink">
+					{pendingResendUser.email}
+				</span>. The previous temporary password will stop working.
+			</p>
+			<div class="mt-5 flex justify-end gap-2">
+				<Button type="button" variant="secondary" onclick={() => (pendingResendUser = null)}>
+					Cancel
+				</Button>
+				<form
+					method="POST"
+					action="?/resendInvite"
+					{@attach enhance(() => {
+						return async ({ update }) => {
+							await update();
+							pendingResendUser = null;
+						};
+					})}
+				>
+					<input type="hidden" name="userId" value={pendingResendUser.id} />
+					<Button type="submit">Resend invite</Button>
+				</form>
+			</div>
+		</div>
 	</div>
 {/if}

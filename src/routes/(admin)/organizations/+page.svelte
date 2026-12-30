@@ -8,6 +8,18 @@
 
 	let { data, form }: PageProps = $props();
 	let pendingDeactivation = $state<Tenant | null>(null);
+
+	function formatDate(value?: string) {
+		if (!value) return '-';
+		const date = new Date(value);
+		return Number.isNaN(date.getTime())
+			? '-'
+			: new Intl.DateTimeFormat('en-US', {
+					month: 'short',
+					day: 'numeric',
+					year: 'numeric'
+				}).format(date);
+	}
 </script>
 
 <svelte:head>
@@ -77,8 +89,12 @@
 						<th class="px-4 py-3">Organization</th><th class="px-4 py-3">Account ID</th><th
 							class="px-4 py-3"
 						>
-							Status
-						</th><th class="px-4 py-3 text-right">Actions</th>
+							Description
+						</th><th class="px-4 py-3">Created</th><th class="px-4 py-3"> Status </th><th
+							class="px-4 py-3 text-right"
+						>
+							Actions
+						</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-line">
@@ -91,12 +107,25 @@
 								</div>
 							</td><td class="px-4 py-3.5 font-mono text-[12px] text-muted">
 								{tenant.accountId}
+							</td><td class="max-w-[220px] px-4 py-3.5 text-[12px] text-muted">
+								<div class="truncate">{tenant.description || '-'}</div>
+							</td><td class="px-4 py-3.5 text-[12px] whitespace-nowrap text-muted">
+								{formatDate(tenant.createdAt)}
 							</td><td class="px-4 py-3.5">
 								<Badge variant={tenant.isActive ? 'ok' : 'neutral'}>
 									{tenant.isActive ? 'Active' : 'Inactive'}
 								</Badge>
 							</td><td class="px-4 py-3.5">
 								<div class="flex justify-end gap-2">
+									<button
+										type="button"
+										onclick={() =>
+											(window.location.href =
+												resolve('/(admin)/organizations') + '/' + encodeURIComponent(tenant.id))}
+										class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-[#f5f7fa]"
+									>
+										View details
+									</button>
 									<button
 										type="button"
 										onclick={() =>
@@ -193,7 +222,26 @@
 							<div class="mt-0.5 text-ink">{tenant.legalName || 'Ã¢â‚¬â€'}</div>
 						</div>
 					</div>
+					<div class="grid grid-cols-2 gap-3 text-[12px]">
+						<div>
+							<div class="text-muted">Description</div>
+							<div class="mt-0.5 truncate text-ink">{tenant.description || '-'}</div>
+						</div>
+						<div>
+							<div class="text-muted">Created</div>
+							<div class="mt-0.5 text-ink">{formatDate(tenant.createdAt)}</div>
+						</div>
+					</div>
 					<div class="flex gap-2">
+						<button
+							type="button"
+							onclick={() =>
+								(window.location.href =
+									resolve('/(admin)/organizations') + '/' + encodeURIComponent(tenant.id))}
+							class="inline-flex min-h-[30px] items-center rounded-md border border-input-border bg-white px-2.5 py-1 text-[12px] font-medium text-ink"
+						>
+							View details
+						</button>
 						<button
 							type="button"
 							onclick={() =>
